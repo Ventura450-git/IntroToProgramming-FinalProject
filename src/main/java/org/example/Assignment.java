@@ -84,14 +84,6 @@ public class Assignment {
     }
 
     /**
-     * Returns the next assignment ID number that will be assigned.
-     * @return the next ID number
-     */
-    public static int getNextId() {
-        return nextId;
-    }
-
-    /**
      * Returns the assignment ID, name, and weight.
      * @return a string describing the assignment
      */

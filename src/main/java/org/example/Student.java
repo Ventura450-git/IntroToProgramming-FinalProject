@@ -2,6 +2,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import org.example.util.Util;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,7 +38,7 @@ public class Student {
     public Student(String studentName, Gender gender, Address address, Department department) {
         this.studentId = String.format("S%06d", nextId);
         nextId++;
-        this.studentName = toTitleCase(studentName);
+        this.studentName = Util.toTitleCase(studentName);
         this.gender = gender;
         this.address = address;
         this.department = department;
@@ -51,7 +52,7 @@ public class Student {
      * @return true if registration succeeded, false if failed
      */
     public boolean registerCourse(Course course) {
-        if (course == null || registeredCourses.contains(course)) {
+        if (registeredCourses.contains(course)) {
             return false;
         }
 
@@ -71,7 +72,7 @@ public class Student {
      * @return true if the student was registered and was removed, false if not
      */
     public boolean dropCourse(Course course) {
-        if (course == null || !registeredCourses.contains(course)) {
+        if (!registeredCourses.contains(course)) {
             return false;
         }
 
@@ -85,46 +86,15 @@ public class Student {
      * @return the student ID, name, and department name
      */
     public String toSimplifiedString() {
-        String departmentName = department == null ? null : department.getDepartmentName();
-        return studentId + ", " + studentName + ", " + departmentName;
+        return studentId + ", " + studentName + ", " + department.getDepartmentName();
     }
 
     /**
-     * Returns the next student ID number that will be assigned.
-     * @return the next sequential ID number
+     * Sets the student's name in title case.
+     * @param studentName the student's name
      */
-    public static int getNextId() {
-        return nextId;
-    }
-
-    /**
-     * Returns a title-case version of a name.
-     * @param str the name to format
-     * @return the name in title case
-     */
-    private static String toTitleCase(String str) {
-        if (str == null) {
-            return null;
-        }
-
-        String titleCase = "";
-        boolean capitalizeNextLetter = true;
-
-        for (int i = 0; i < str.length(); i++) {
-            char character = str.charAt(i);
-
-            if (character == ' ') {
-                titleCase += character;
-                capitalizeNextLetter = true;
-            } else if (capitalizeNextLetter) {
-                titleCase += str.substring(i, i + 1).toUpperCase();
-                capitalizeNextLetter = false;
-            } else {
-                titleCase += str.substring(i, i + 1).toLowerCase();
-            }
-        }
-
-        return titleCase;
+    public void setStudentName(String studentName) {
+        this.studentName = Util.toTitleCase(studentName);
     }
 
     /**
@@ -141,10 +111,8 @@ public class Student {
                 courses += "; ";
             }
             Course course = registeredCourses.get(i);
-            String departmentName = course.getDepartment() == null
-                    ? null
-                    : course.getDepartment().getDepartmentName();
-            courses += course.getCourseId() + ", " + course.getCourseName() + ", " + departmentName;
+            courses += course.getCourseId() + ", " + course.getCourseName() + ", "
+                    + course.getDepartment().getDepartmentName();
         }
 
         return "Student{" +

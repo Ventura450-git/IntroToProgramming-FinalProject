@@ -2,6 +2,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import org.example.util.Util;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,7 +32,7 @@ public class Course {
     public Course(String courseName, double credits, Department department) {
         this.courseId = String.format("C-%s-%02d", department.getDepartmentId(), nextId);
         nextId++;
-        this.courseName = toTitleCase(courseName);
+        this.courseName = Util.toTitleCase(courseName);
         this.credits = credits;
         this.department = department;
         this.assignments = new ArrayList<>();
@@ -59,7 +60,7 @@ public class Course {
      * @return true if the student was added, false if not
      */
     public boolean registerStudent(Student student) {
-        if (student == null || registeredStudents.contains(student)) {
+        if (registeredStudents.contains(student)) {
             return false;
         }
 
@@ -170,16 +171,15 @@ public class Course {
      * @return the course ID, name, credits, and department name
      */
     public String toSimplifiedString() {
-        String departmentName = department == null ? null : department.getDepartmentName();
-        return courseId + ", " + courseName + ", " + credits + ", " + departmentName;
+        return courseId + ", " + courseName + ", " + credits + ", " + department.getDepartmentName();
     }
 
     /**
-     * Returns the next course ID number that will be assigned.
-     * @return the next ID number
+     * Sets the course name in title case.
+     * @param courseName the course name
      */
-    public static int getNextId() {
-        return nextId;
+    public void setCourseName(String courseName) {
+        this.courseName = Util.toTitleCase(courseName);
     }
 
     /**
@@ -204,12 +204,11 @@ public class Course {
             studentDetails += registeredStudents.get(i).toSimplifiedString();
         }
 
-        String departmentName = department == null ? null : department.getDepartmentName();
         return "Course{" +
                 "courseId='" + courseId + '\'' +
                 ", courseName='" + courseName + '\'' +
                 ", credits=" + credits +
-                ", departmentName='" + departmentName + '\'' +
+                ", departmentName='" + department.getDepartmentName() + '\'' +
                 ", assignments=[" + assignmentDetails + "]" +
                 ", registeredStudents=[" + studentDetails + "]" +
                 ", assignmentWeightValid=" + isAssignmentWeightValid() +
@@ -224,28 +223,4 @@ public class Course {
         }
     }
 
-    private static String toTitleCase(String str) {
-        if (str == null) {
-            return null;
-        }
-
-        String titleCase = "";
-        boolean capitalizeNextLetter = true;
-
-        for (int i = 0; i < str.length(); i++) {
-            char character = str.charAt(i);
-
-            if (character == ' ') {
-                titleCase += character;
-                capitalizeNextLetter = true;
-            } else if (capitalizeNextLetter) {
-                titleCase += str.substring(i, i + 1).toUpperCase();
-                capitalizeNextLetter = false;
-            } else {
-                titleCase += str.substring(i, i + 1).toLowerCase();
-            }
-        }
-
-        return titleCase;
-    }
 }

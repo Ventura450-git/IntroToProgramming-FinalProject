@@ -2,6 +2,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
+import org.example.util.Util;
 
 /**
  * Stores a department and assigns it a department ID.
@@ -22,7 +23,7 @@ public class Department {
         if (isDepartmentNameValid(departmentName)) {
             this.departmentId = String.format("D%02d", nextId);
             nextId++;
-            this.departmentName = toTitleCase(departmentName);
+            this.departmentName = Util.toTitleCase(departmentName);
         } else {
             this.departmentId = null;
             this.departmentName = null;
@@ -30,8 +31,7 @@ public class Department {
     }
 
     /**
-     * Checks whether a department name contains at least one letter and only
-     * letters or spaces.
+     * Checks whether a department name contains only letters or spaces.
      * @param departmentName the name to check
      * @return true if the name is valid, false if invalid
      */
@@ -40,18 +40,15 @@ public class Department {
             return false;
         }
 
-        boolean containsLetter = false;
         for (int i = 0; i < departmentName.length(); i++) {
             char character = departmentName.charAt(i);
             boolean isUppercaseLetter = character >= 'A' && character <= 'Z';
             boolean isLowercaseLetter = character >= 'a' && character <= 'z';
-            if (isUppercaseLetter || isLowercaseLetter) {
-                containsLetter = true;
-            } else if (character != ' ') {
+            if (!(isUppercaseLetter || isLowercaseLetter) && character != ' ') {
                 return false;
             }
         }
-        return containsLetter;
+        return true;
     }
 
     /**
@@ -69,28 +66,7 @@ public class Department {
      */
     public void setDepartmentName(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
-            this.departmentName = toTitleCase(departmentName);
+            this.departmentName = Util.toTitleCase(departmentName);
         }
-    }
-
-    private static String toTitleCase(String str) {
-        String titleCase = "";
-        boolean capitalizeNextLetter = true;
-
-        for (int i = 0; i < str.length(); i++) {
-            char character = str.charAt(i);
-
-            if (character == ' ') {
-                titleCase += character;
-                capitalizeNextLetter = true;
-            } else if (capitalizeNextLetter) {
-                titleCase += str.substring(i, i + 1).toUpperCase();
-                capitalizeNextLetter = false;
-            } else {
-                titleCase += str.substring(i, i + 1).toLowerCase();
-            }
-        }
-
-        return titleCase;
     }
 }
