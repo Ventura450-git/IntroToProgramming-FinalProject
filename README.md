@@ -2,6 +2,8 @@
 
 This project is like a  college course system. It manages departments, students, addresses, courses, assignments, and student scores, including registration and grade summaries.
 
+Project by Davide Ventura - 2656417
+
 ## Classes:
 
 - `Address`: Stores address details and validates postal codes
